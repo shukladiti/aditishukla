@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi Shukla — Data Engineer & Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8f7f3;--bg2:#f1efe8;--surface:#ffffff;--surface2:#faf9f6;
+  --border:#e4e1d8;--border2:#ccc9bf;
+  --ink:#1c1b18;--ink2:#5c5a52;--ink3:#9e9b90;
+  --accent:#5b4fcf;--al:#ede9ff;--a2:#7c72e0;
+  --teal:#0d9488;--tl:#ccfbf1;
+  --coral:#dc4f3c;--cl:#fee2de;
+  --gold:#b45309;--gl:#fef3c7;
+  --green:#15803d;--grl:#dcfce7;
+  --serif:'Syne',sans-serif;--sans:'Inter',system-ui,sans-serif;
+  --max:1080px;--r:10px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;z-index:300;width:220px;
+  display:flex;flex-direction:column;padding:2rem 1.25rem 1.5rem;
+  background:rgba(248,247,243,.97);backdrop-filter:blur(16px);
+  border-right:1px solid var(--border);
+}
+.nav-brand{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink);letter-spacing:.04em;margin-bottom:2rem}
+.side-nav{list-style:none;display:flex;flex-direction:column;gap:.15rem;flex:1}
+.side-nav a{
+  display:block;padding:.55rem .85rem;border-radius:6px;
+  font-size:.76rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--ink2);text-decoration:none;transition:all .18s;
+}
+.side-nav a:hover{background:var(--bg2);color:var(--ink)}
+.side-nav a.active{background:var(--al);color:var(--accent);font-weight:600}
+.nav-cta{
+  font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:.55rem 1rem;border-radius:6px;background:var(--accent);color:#fff;
+  text-decoration:none;text-align:center;transition:opacity .2s;margin-top:1rem;
+}
+.nav-cta:hover{opacity:.85}
+
+.main{flex:1;margin-left:220px;min-width:0}
+.page-section{scroll-margin-top:1.5rem}
+.page-section:not(:first-child){border-top:1px solid var(--border)}
+.page-section .pw{padding:4rem 2.5rem}
+#home .pw{padding-top:3rem}
+
+.pw{max-width:var(--max);margin:0 auto}
+.stag{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem;display:flex;align-items:center;gap:.7rem}
+.stag::before{content:'';width:20px;height:1.5px;background:var(--accent)}
+h2{font-family:var(--serif);font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.15;margin-bottom:.5rem}
+h3{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--ink)}
+.sub{color:var(--ink2);font-size:.95rem;margin-bottom:2.5rem;max-width:58ch;line-height:1.75}
+
+.avail{display:inline-flex;align-items:center;gap:.6rem;padding:.35rem .9rem;border-radius:99px;background:var(--tl);border:1px solid rgba(13,148,136,.25);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:1.8rem}
+.avail::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);animation:bl 1.8s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:var(--serif);font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;color:var(--ink);margin-bottom:1.4rem}
+h1 em{font-style:italic;color:var(--accent)}
+.hsub{font-size:1.05rem;color:var(--ink2);max-width:52ch;margin-bottom:2.8rem;line-height:1.85}
+.hstats{display:flex;gap:0;margin-bottom:3rem;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;width:fit-content;flex-wrap:wrap}
+.hs{padding:1.1rem 1.8rem;border-right:1px solid var(--border);background:var(--surface)}
+.hs:last-child{border-right:none}
+.hs-n{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--ink);line-height:1}
+.hs-n em{color:var(--accent);font-style:normal}
+.hs-l{font-size:.72rem;color:var(--ink3);margin-top:.25rem}
+.hbtns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.5rem;border-radius:8px;font-size:.84rem;font-weight:500;text-decoration:none;transition:all .18s;cursor:pointer;border:none;font-family:var(--sans)}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{background:var(--a2);box-shadow:0 4px 14px rgba(91,79,207,.28)}
+.btn-o{background:var(--surface);color:var(--ink2);border:1.5px solid var(--border)}
+.btn-o:hover{border-color:var(--border2);color:var(--ink)}
+
+/* SKILL BARS */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:2.5rem}
+.sg-h{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:1.2rem}
+.si{margin-bottom:1rem}
+.sr{display:flex;justify-content:space-between;margin-bottom:.3rem}
+.sn{font-size:.88rem;color:var(--ink2)}
+.sp{font-size:.76rem;font-weight:600;color:var(--accent);font-family:var(--serif)}
+.bt{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.bf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--a2));width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.8rem}
+.chip{padding:.28rem .72rem;border-radius:99px;font-size:.72rem;font-weight:500;border:1.5px solid var(--border);color:var(--ink2);background:var(--surface);transition:all .2s;cursor:default}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.hot{border-color:rgba(91,79,207,.35);color:var(--accent);background:var(--al)}
+
+/* EXCELLENCE — collapsible proof items */
+.proof-item{
+  display:grid;grid-template-columns:2.5rem 1fr auto;gap:1.5rem;align-items:start;
+  padding:1.2rem 0;border-bottom:1px solid var(--border);
+  position:relative;cursor:pointer;
+}
+.proof-item:first-child{border-top:1px solid var(--border)}
+.proof-num{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--ink3);padding-top:.25rem}
+.proof-body{}
+.proof-kicker{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.35rem;display:inline-flex;align-items:center;gap:.5rem}
+.pk-award{color:var(--gold)}.pk-impact{color:var(--teal)}.pk-recog{color:var(--coral)}.pk-acad{color:var(--green)}
+.proof-title{font-family:var(--serif);font-size:clamp(1rem,2vw,1.3rem);font-weight:700;color:var(--ink);line-height:1.2}
+.proof-desc{font-size:.86rem;color:var(--ink2);line-height:1.72;max-width:60ch;margin-top:.5rem;
+  display:none; /* collapsed by default */
+}
+.proof-item.open .proof-desc{display:block}
+.proof-item:hover .proof-title{color:var(--accent)}
+.proof-item::before{content:'';position:absolute;left:-2.5rem;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .22s ease;border-radius:2px}
+.proof-item:hover::before,.proof-item.open::before{transform:scaleY(1)}
+
+.proof-metric{text-align:right;flex-shrink:0;padding-top:.1rem}
+.pm-big{font-family:var(--serif);font-size:clamp(1.5rem,2.5vw,2rem);font-weight:800;color:var(--ink);line-height:1;white-space:nowrap}
+.pm-big em{color:var(--accent);font-style:normal}
+.pm-small{font-size:.68rem;color:var(--ink3);margin-top:.2rem;white-space:nowrap}
+.proof-chevron{font-size:.7rem;color:var(--ink3);margin-top:.35rem;transition:transform .2s;display:block;text-align:right}
+.proof-item.open .proof-chevron{transform:rotate(45deg)}
+
+/* stat strip at top */
+.ev-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;background:var(--border);margin-bottom:2.5rem}
+.evs{background:var(--surface);padding:1.6rem 1.4rem;text-align:center}
+.evs .n{font-family:var(--serif);font-size:2.2rem;font-weight:800;color:var(--ink);line-height:1}
+.evs .n em{color:var(--accent);font-style:normal}
+.evs .l{font-size:.73rem;color:var(--ink3);margin-top:.35rem;line-height:1.45}
+
+/* collapsible breadth section */
+.breadth-toggle{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.4rem;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:background .18s;margin-top:3rem;user-select:none}
+.breadth-toggle:hover{background:var(--bg2)}
+.bt-left{display:flex;align-items:center;gap:.9rem}
+.bt-label{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}
+.bt-sub{font-size:.78rem;color:var(--ink3);margin-top:.1rem}
+.bt-chevron{font-size:.8rem;color:var(--ink3);transition:transform .22s;flex-shrink:0}
+.breadth-body{display:none;padding-top:2rem}
+.breadth-body.open{display:block}
+
+/* breadth inside excellence */
+.bhi{margin-bottom:.75rem}
+.bhl{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink2);margin-bottom:.28rem}
+.bhl span:last-child{font-weight:600;color:var(--ink);font-family:var(--serif)}
+.bht{height:7px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.bhf{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);width:0}
+
+/* BREADTH section inside excellence */
+.breadth-wrap{margin-top:4rem;padding-top:3rem;border-top:1px solid var(--border)}
+.radar-row{display:grid;grid-template-columns:280px 1fr;gap:3.5rem;align-items:start;margin-bottom:3rem}
+.domain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.dc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem;transition:all .2s}
+.dc:hover{border-color:var(--border2);box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.dn{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:.3rem}
+.dd{font-size:.8rem;color:var(--ink2);line-height:1.55}
+.dchips{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.65rem}
+.dch{font-size:.65rem;font-weight:600;padding:.17rem .45rem;border-radius:4px}
+
+/* CAREER */
+.tl{position:relative;margin-top:2.5rem}
+.tl::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--border)}
+.tli{padding-left:2.8rem;padding-bottom:2.8rem;position:relative}
+.tld{position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:2.5px solid var(--accent)}
+.tld.now{background:var(--accent)}
+.tld.now::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:#fff}
+.tld:not(.now)::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.tlh{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.4rem;margin-bottom:.2rem}
+.tlc{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.tlt{font-size:.74rem;color:var(--ink3);font-weight:500;background:var(--bg2);padding:.2rem .6rem;border-radius:4px;border:1px solid var(--border);white-space:nowrap}
+.tlr{font-size:.84rem;color:var(--accent);font-weight:600;margin-bottom:.8rem}
+.tlb{list-style:none}
+.tlb li{font-size:.87rem;color:var(--ink2);line-height:1.65;margin-bottom:.4rem;padding-left:1.1rem;position:relative}
+.tlb li::before{content:'';position:absolute;left:0;top:.55rem;width:5px;height:5px;border-radius:50%;background:var(--ink3)}
+.hi{color:var(--teal);font-weight:600}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.educard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:2rem}
+.edudeg{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:.3rem}
+.edusch{font-size:.9rem;color:var(--accent);font-weight:600;margin-bottom:.2rem}
+.edudt{font-size:.78rem;color:var(--ink3);margin-bottom:1.1rem}
+.edugpa{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;background:var(--grl);border-radius:6px;font-size:.82rem;font-weight:700;color:var(--green);margin-bottom:1rem}
+.edub{list-style:none}
+.edub li{font-size:.85rem;color:var(--ink2);padding-left:1rem;position:relative;margin-bottom:.35rem;line-height:1.6}
+.edub li::before{content:'·';position:absolute;left:0;color:var(--ink3)}
+.cchips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.cch{font-size:.73rem;padding:.26rem .68rem;border-radius:6px;background:var(--al);color:var(--accent);font-weight:500}
+
+/* PROJECTS */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem;transition:all .2s}
+.pcard:hover{box-shadow:0 4px 18px rgba(0,0,0,.07);border-color:var(--border2)}
+.pcats{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.85rem}
+.pcat{font-size:.67rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.18rem .5rem;border-radius:4px;background:var(--al);color:var(--accent)}
+.pcard p{font-size:.85rem;color:var(--ink2);line-height:1.7;margin-top:.4rem}
+.pcard a,.edub a{color:var(--accent);text-decoration:none;font-weight:500}
+.pcard a:hover,.edub a:hover{text-decoration:underline}
+.pmr{display:flex;gap:.7rem;margin-top:1.2rem;flex-wrap:wrap}
+.pm{background:var(--bg2);border-radius:7px;padding:.5rem .8rem;text-align:center;flex:1;min-width:65px}
+.pmv{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--teal);line-height:1}
+.pml{font-size:.65rem;color:var(--ink3);margin-top:.2rem}
+
+/* CONTACT */
+.cl2{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;margin-top:2.5rem}
+.clinks{display:flex;flex-direction:column;gap:.7rem;margin-top:1.5rem}
+.clink{display:flex;align-items:center;gap:.9rem;text-decoration:none;font-size:.9rem;color:var(--ink2);transition:color .2s}
+.clink:hover{color:var(--accent)}
+.cico{width:34px;height:34px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:700;flex-shrink:0}
+.fg{margin-bottom:1.2rem}
+.fg label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.4rem}
+.fg input,.fg textarea{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:.7rem .9rem;font-family:var(--sans);font-size:.9rem;color:var(--ink);outline:none;transition:border-color .18s}
+.fg input:focus,.fg textarea:focus{border-color:var(--accent)}
+.fg textarea{resize:none;min-height:100px}
+.form-note{font-size:.78rem;color:var(--ink3);margin-top:.7rem;line-height:1.6}
+.form-note a{color:var(--accent);text-decoration:none}
+.form-note a:hover{text-decoration:underline}
+
+/* BOOKSHELF */
+.book-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2.5rem}
+.book-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem;transition:all .2s}
+.book-card:hover{border-color:var(--border2);box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.book-title{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:.35rem}
+.book-author{font-size:.88rem;color:var(--accent);font-weight:600;margin-bottom:.65rem}
+.book-note{font-size:.85rem;color:var(--ink2);line-height:1.7}
+
+footer{border-top:1px solid var(--border);padding:1.8rem 2.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink3)}
+footer a{color:var(--ink3);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--accent)}
+
+@media(max-width:780px){
+  .sidebar{
+    position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;
+    flex-direction:row;align-items:center;padding:.65rem 1rem;gap:.5rem;
+    border-right:none;border-top:1px solid var(--border);
+  }
+  .nav-brand{display:none}
+  .side-nav{flex-direction:row;flex-wrap:wrap;gap:.2rem;flex:1;justify-content:center}
+  .side-nav a{padding:.4rem .55rem;font-size:.65rem}
+  .nav-cta{margin-top:0;padding:.45rem .75rem;white-space:nowrap}
+  .main{margin-left:0;margin-bottom:4.5rem}
+  .page-section .pw{padding:3rem 1.2rem 2.5rem}
+  #home .pw{padding-top:2rem}
+  .sg,.pg,.edu-grid,.cl2,.radar-row,.domain-grid,.book-grid{grid-template-columns:1fr}
+  .ev-strip{grid-template-columns:1fr}
+  .ev-grid{grid-template-columns:1fr}
+  .evc{border-right:none!important}
+  .evc:nth-last-child(-n+2){border-bottom:1px solid var(--border)!important}
+  .evc:last-child{border-bottom:none!important}
+  .proof-item{grid-template-columns:2rem 1fr;gap:1rem}
+  .proof-metric{display:none}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="nav-brand">Aditi Shukla</div>
+  <ul class="side-nav" id="nav">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#evidence-of-excellence">Evidence of Excellence</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#bookshelf">Bookshelf</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.linkedin.com/in/shuklaaditi/" target="_blank" class="nav-cta">Hire Me</a>
+</aside>
+
+<main class="main">
+
+<!-- ══════════════ HOME ══════════════ -->
+<section id="home" class="page-section">
+<div class="pw">
+  <div class="avail">Available for full-time roles · May 2026</div>
+  <h1>Data Engineer.<br>Scientist. <em>Builder.</em></h1>
+  <p class="hsub">I'm Aditi Shukla — MS Information Management @ UIUC (3.97 GPA). 4+ years turning messy data into pipelines that scale, models that ship, and systems that last. Across finance, enterprise, and research.</p>
+  <div class="hstats">
+    <div class="hs"><div class="hs-n"><em>4</em>+</div><div class="hs-l">Years experience</div></div>
+    <div class="hs"><div class="hs-n">$<em>40</em>M</div><div class="hs-l">Cost savings</div></div>
+    <div class="hs"><div class="hs-n"><em>3.97</em></div><div class="hs-l">GPA at UIUC</div></div>
+    <div class="hs"><div class="hs-n"><em>2</em></div><div class="hs-l">Published papers</div></div>
+    <div class="hs"><div class="hs-n"><em>1</em></div><div class="hs-l">International award</div></div>
+  </div>
+  <div class="hbtns">
+    <a href="https://github.com/shukladiti" target="_blank" class="btn btn-p">GitHub</a>
+    <a href="https://www.linkedin.com/in/shuklaaditi/" target="_blank" class="btn btn-o">LinkedIn</a>
+  </div>
+
+  <div style="margin-top:4rem">
+    <div class="stag">Technical Arsenal</div>
+    <h2>What I work with</h2>
+    <div class="sg">
+      <div>
+        <div class="sg-h">Pipeline & Big Data</div>
+        <div class="si"><div class="sr"><span class="sn">PySpark / Apache Spark</span><span class="sp">Expert</span></div><div class="bt"><div class="bf" data-w="93"></div></div></div>
+        <div class="si"><div class="sr"><span class="sn">Ab Initio (ETL)</span><span class="sp">Expert</span></div><div class="bt"><div class="bf" data-w="90"></div></div></div>
+        <div class="si"><div class="sr"><span class="sn">Apache Airflow</span><span class="sp">Advanced</span></div><div class="bt"><div class="bf" data-w="86"></div></div></div>
+        <div class="si"><div class="sr"><span class="sn">Medallion Architecture</span><span class="sp">Advanced</span></div><div class="bt"><div class="bf" data-w="83"></div></div></div>
+        <div class="si"><div class="sr"><span class="sn">SQL / Data Modeling</span><span class="sp">Expert</span></div><div class="bt"><div class="bf" data-w="92"></div></div></div>
+      </div>
+      <div>
+        <div class="sg-h">ML, Cloud & Visualization</div>
+        <div class="si"><div class="sr"><span class="sn">Python / scikit-learn</span><span class="sp">Expert</span></div><div class="bt"><div class="bf" data-w="93"></div></div></div>
+        <div class="si"><div class="sr"><span class="sn">XGBoost / LightGBM</span><span class="sp">Advanced</span></div><div class="bt"><div class="bf" data-w="84"></div></div></div>
+        <div class="si"><div class="sr"><span class="sn">Snowflake / AWS S3</span><span class="sp">Advanced</span></div><div class="bt"><div class="bf" data-w="81"></div></div></div>
+        <div class="si"><div class="sr"><span class="sn">Tableau / Power BI</span><span class="sp">Advanced</span></div><div class="bt"><div class="bf" data-w="79"></div></div></div>
+        <div class="si"><div class="sr"><span class="sn">Neo4j (Graph DB)</span><span class="sp">Proficient</span></div><div class="bt"><div class="bf" data-w="71"></div></div></div>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip hot">PySpark</span><span class="chip hot">Python</span><span class="chip hot">Airflow</span><span class="chip hot">Snowflake</span><span class="chip hot">AWS S3</span><span class="chip hot">SQL</span>
+      <span class="chip">Ab Initio</span><span class="chip">Neo4j</span><span class="chip">PostgreSQL</span><span class="chip">Hive</span><span class="chip">Stonebranch</span><span class="chip">Autosys</span>
+      <span class="chip">Protegrity</span><span class="chip">SonarQube</span><span class="chip">Bitbucket</span><span class="chip">XGBoost</span><span class="chip">CNN</span><span class="chip">Tableau</span><span class="chip">Power BI</span><span class="chip">R</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════ EDUCATION ══════════════ -->
+<section id="education" class="page-section">
+<div class="pw">
+  <div class="stag">Academic Background</div>
+  <h2>Education</h2>
+  <p class="sub">Near-perfect GPA at a top-5 global programme — maintained while interning and consulting simultaneously.</p>
+  <div class="edu-grid">
+    <div class="educard">
+      <div class="edudeg">MS in Information Management</div>
+      <div class="edusch">University of Illinois Urbana-Champaign</div>
+      <div class="edudt">Aug 2024 – May 2026 · Champaign, IL</div>
+      <div class="edugpa">GPA: 3.97 / 4.0</div>
+      <ul class="edub">
+        <li>International Best Researcher of the Year (2024) — groundwater ML paper selected by the International Congress for Research Excellence</li>
+        <li>Runner-up, Sandia National Laboratories Data Science Challenge (EEG classification)</li>
+        <li>Internship at Synchrony Financial & consulting engagement alongside full coursework</li>
+      </ul>
+      <div style="margin-top:1.2rem">
+        <div style="font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.6rem">Graduate coursework</div>
+        <div class="cchips">
+          <span class="cch">Data Engineering</span><span class="cch">Machine Learning</span><span class="cch">Database Systems</span>
+          <span class="cch">Cloud Computing</span><span class="cch">Big Data Analytics</span><span class="cch">Data Visualization</span>
+          <span class="cch">Statistical Learning</span><span class="cch">Information Retrieval</span>
+        </div>
+      </div>
+    </div>
+    <div class="educard">
+      <div class="edudeg">B.Tech in Information Technology</div>
+      <div class="edusch">Manipal University Jaipur</div>
+      <div class="edudt">Jul 2017 – May 2021 · India</div>
+      <div class="edugpa">GPA: 8.71 / 10</div>
+      <ul class="edub">
+        <li>Published peer-reviewed research: osteosarcoma tumor classification (ICRTMLA 2023)</li>
+        <li>Published peer-reviewed research: <a href="https://www.sciencedirect.com/science/article/pii/S1877050923001485" target="_blank" rel="noopener">Prediction of Ground Water Level in Rajasthan using Machine Learning</a> (ScienceDirect)</li>
+        <li>Strong foundation in algorithms, databases, software engineering, and applied ML</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════ CAREER ══════════════ -->
+<section id="career" class="page-section">
+<div class="pw">
+  <div class="stag">Work History</div>
+  <h2>Career Timeline</h2>
+  <p class="sub">4+ years of progressive data engineering across financial services, federal consulting, and enterprise technology.</p>
+  <div class="tl">
+    <div class="tli">
+      <div class="tld now"></div>
+      <div class="tlh"><span class="tlc">Synchrony Financial</span><span class="tlt">May 2025 – May 2026</span></div>
+      <div class="tlr">Data Engineering Intern · Graph Analytics Team</div>
+      <ul class="tlb">
+        <li>Migrated 2 production Ab Initio ETL pipelines to PySpark, contributing to a team initiative delivering <span class="hi">$40M in annualized cost savings</span></li>
+        <li>Built Protegrity data-masking and deduplication logic into a shared Spark framework — adopted as standard across all migrations</li>
+        <li>Improved pipeline efficiency and storage by <span class="hi">12%</span> across 2 production releases via Spark optimisation and partitioning</li>
+        <li>Executed full delivery lifecycle: unit testing, Hive table creation, SonarQube coverage, Stonebranch scheduling, Bitbucket version control</li>
+        <li>Resolved critical zipcode data defects impacting downstream analytics; delivered fix within sprint timelines</li>
+        <li>Documented Neo4j graph data model; led cross-team access alignment for data governance</li>
+      </ul>
+    </div>
+    <div class="tli">
+      <div class="tld"></div>
+      <div class="tlh"><span class="tlc">Business Intelligence Group</span><span class="tlt">Nov 2024 – May 2025</span></div>
+      <div class="tlr">Data Engineering Consultant · Federal Grant Compliance Programme</div>
+      <ul class="tlb">
+        <li>Architected a <span class="hi">Medallion data lakehouse</span> (Bronze/Silver/Gold) on AWS S3 for federal grant compliance, replacing fragmented manual reporting</li>
+        <li>Designed and orchestrated end-to-end ETL pipelines via Apache Airflow: S3 ingestion to transformation to PostgreSQL to compliance report export</li>
+        <li>Delivered production relational schema (10+ tables) with referential integrity, audit triggers, and federal compliance queries</li>
+        <li>Sole data engineer on a 6-person programme team; delivered end-to-end without support</li>
+      </ul>
+    </div>
+    <div class="tli">
+      <div class="tld"></div>
+      <div class="tlh"><span class="tlc">Accenture</span><span class="tlt">2021 – 2024 · ~4 years</span></div>
+      <div class="tlr">Data Engineer to Senior Analyst · promoted ahead of peer cohort</div>
+      <ul class="tlb">
+        <li>Designed and maintained large-scale Ab Initio ETL pipelines across financial services clients</li>
+        <li><span class="hi">Promoted ahead of peers</span> within 3 years; received formal appreciation from senior client stakeholders</li>
+        <li>Selected as <span class="hi">youngest speaker</span> from project team at Accenture's internal speaker series</li>
+        <li>Led cross-team knowledge transfer and mentored junior engineers on pipeline design and delivery standards</li>
+        <li>Managed full CI/CD delivery using Autosys, Stonebranch, Bitbucket, and SonarQube across multiple client engagements</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════ EVIDENCE OF EXCELLENCE ══════════════ -->
+<section id="evidence-of-excellence" class="page-section">
+<div class="pw">
+  <div class="stag">Proof Points</div>
+  <h2>Evidence of Excellence</h2>
+  <p class="sub">Click any item to expand. One award, two national placements, real business impact.</p>
+
+  <!-- STAT STRIP — TOP -->
+  <div class="ev-strip">
+    <div class="evs"><div class="n">$<em>40</em>M</div><div class="l">Annualized cost savings<br>Synchrony Financial</div></div>
+    <div class="evs"><div class="n"><em>#1</em></div><div class="l">Best Researcher of the Year<br>Int'l Congress, 2024</div></div>
+    <div class="evs"><div class="n"><em>#2</em></div><div class="l">Sandia National Labs<br>Data Science Challenge</div></div>
+  </div>
+
+  <!-- COLLAPSIBLE PROOF LIST -->
+  <div class="proof-list">
+    <div class="proof-item" onclick="toggleProof(this)">
+      <div class="proof-num">01</div>
+      <div class="proof-body">
+        <div class="proof-kicker pk-impact">Business Impact</div>
+        <div class="proof-title">$40M Annualized Cost Savings · Synchrony Financial</div>
+        <div class="proof-desc">Migrated 2 production Ab Initio pipelines to PySpark, contributing to a team initiative that eliminated $40M in legacy infrastructure costs annually. Built reusable Protegrity masking and deduplication components adopted as standard across all migrations — plus a 12% gain in pipeline efficiency across 2 production releases.</div>
+      </div>
+      <div class="proof-metric"><div class="pm-big">$<em>40</em>M</div><div class="pm-small">2025</div><div class="proof-chevron">+</div></div>
+    </div>
+
+    <div class="proof-item" onclick="toggleProof(this)">
+      <div class="proof-num">02</div>
+      <div class="proof-body">
+        <div class="proof-kicker pk-award">International Award</div>
+        <div class="proof-title">Best Researcher of the Year</div>
+        <div class="proof-desc">Awarded by the International Congress for Research Excellence, 2024 — a globally competitive, peer-judged distinction. Selected for the International Best Researcher Award based on peer-reviewed work predicting groundwater level fluctuation in Rajasthan using machine learning (precipitation, hydrogeology, and chemical composition as correlated features).</div>
+      </div>
+      <div class="proof-metric"><div class="pm-big"><em>2024</em></div><div class="pm-small">Int'l Congress</div><div class="proof-chevron">+</div></div>
+    </div>
+
+    <div class="proof-item" onclick="toggleProof(this)">
+      <div class="proof-num">03</div>
+      <div class="proof-body">
+        <div class="proof-kicker pk-recog">National Competition</div>
+        <div class="proof-title">Runner-up · Sandia National Laboratories</div>
+        <div class="proof-desc">Placed runner-up in the Sandia National Labs Data Science Challenge — classifying language proficiency from EEG brain signals. A hard neuroscience problem with no off-the-shelf approach. Scored 84.3% MCC and 84.2% Cohen's Kappa against researchers and data scientists nationwide.</div>
+      </div>
+      <div class="proof-metric"><div class="pm-big"><em>#2</em></div><div class="pm-small">Nationwide</div><div class="proof-chevron">+</div></div>
+    </div>
+
+    <div class="proof-item" onclick="toggleProof(this)">
+      <div class="proof-num">04</div>
+      <div class="proof-body">
+        <div class="proof-kicker pk-acad">Academic Excellence</div>
+        <div class="proof-title">3.97 / 4.0 GPA · UIUC MS</div>
+        <div class="proof-desc">Near-perfect GPA at UIUC — a top-5 global programme — maintained while completing an internship at Synchrony and a government consulting engagement simultaneously.</div>
+      </div>
+      <div class="proof-metric"><div class="pm-big"><em>3.97</em></div><div class="pm-small">UIUC · /4.0</div><div class="proof-chevron">+</div></div>
+    </div>
+
+    <div class="proof-item" onclick="toggleProof(this)">
+      <div class="proof-num">05</div>
+      <div class="proof-body">
+        <div class="proof-kicker pk-recog">Peer Recognition</div>
+        <div class="proof-title">Youngest Speaker — Accenture Internal Speaker Series</div>
+        <div class="proof-desc">Selected as the youngest speaker from a project team to present at Accenture's internal speaker series. Recognised by senior engineering leadership for exceptional technical depth — rare for an analyst-level engineer.</div>
+      </div>
+      <div class="proof-metric"><div class="pm-big" style="font-size:1.3rem"><em>Youngest</em></div><div class="pm-small">Accenture</div><div class="proof-chevron">+</div></div>
+    </div>
+
+    <div class="proof-item" onclick="toggleProof(this)">
+      <div class="proof-num">06</div>
+      <div class="proof-body">
+        <div class="proof-kicker pk-recog">Career Progression</div>
+        <div class="proof-title">Promoted Ahead of Peer Cohort at Accenture</div>
+        <div class="proof-desc">Promoted ahead of the standard timeline within 3 years, with formal appreciation from senior client stakeholders for on-time delivery and cross-team knowledge transfer leadership.</div>
+      </div>
+      <div class="proof-metric"><div class="pm-big" style="font-size:1.3rem"><em>Early</em></div><div class="pm-small">3 yrs cohort</div><div class="proof-chevron">+</div></div>
+    </div>
+  </div>
+
+  <!-- BREADTH — collapsible toggle -->
+  <div class="breadth-toggle" onclick="toggleBreadth(this)">
+    <div class="bt-left">
+      <div>
+        <div class="bt-label">Breadth of Work — 5 Industries</div>
+        <div class="bt-sub">Radar chart, competency bars, domain breakdown</div>
+      </div>
+    </div>
+    <div class="bt-chevron">+</div>
+  </div>
+  <div class="breadth-body" id="breadthBody">
+    <div class="radar-row">
+      <div>
+        <svg viewBox="0 0 280 265" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+          <circle cx="140" cy="132" r="95" fill="none" stroke="#e4e1d8" stroke-width="1"/>
+          <circle cx="140" cy="132" r="68" fill="none" stroke="#e4e1d8" stroke-width="1"/>
+          <circle cx="140" cy="132" r="42" fill="none" stroke="#e4e1d8" stroke-width="1"/>
+          <circle cx="140" cy="132" r="17" fill="none" stroke="#e4e1d8" stroke-width="1"/>
+          <line x1="140" y1="132" x2="140" y2="37" stroke="#e4e1d8"/>
+          <line x1="140" y1="132" x2="222" y2="84" stroke="#e4e1d8"/>
+          <line x1="140" y1="132" x2="222" y2="180" stroke="#e4e1d8"/>
+          <line x1="140" y1="132" x2="140" y2="227" stroke="#e4e1d8"/>
+          <line x1="140" y1="132" x2="58" y2="180" stroke="#e4e1d8"/>
+          <line x1="140" y1="132" x2="58" y2="84" stroke="#e4e1d8"/>
+          <polygon points="140,42 209,92 206,171 140,216 74,172 82,95" fill="rgba(91,79,207,.12)" stroke="#5b4fcf" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="140" cy="42" r="4" fill="#5b4fcf"/><circle cx="209" cy="92" r="4" fill="#5b4fcf"/>
+          <circle cx="206" cy="171" r="4" fill="#0d9488"/><circle cx="140" cy="216" r="4" fill="#5b4fcf"/>
+          <circle cx="74" cy="172" r="4" fill="#0d9488"/><circle cx="82" cy="95" r="4" fill="#5b4fcf"/>
+          <text x="140" y="28" text-anchor="middle" fill="#5c5a52" font-size="10" font-family="Inter,sans-serif" font-weight="500">Data Engineering</text>
+          <text x="230" y="82" text-anchor="start" fill="#5c5a52" font-size="10" font-family="Inter,sans-serif" font-weight="500">ML / AI</text>
+          <text x="230" y="188" text-anchor="start" fill="#5c5a52" font-size="10" font-family="Inter,sans-serif" font-weight="500">Analytics</text>
+          <text x="140" y="244" text-anchor="middle" fill="#5c5a52" font-size="10" font-family="Inter,sans-serif" font-weight="500">Research</text>
+          <text x="50" y="188" text-anchor="end" fill="#5c5a52" font-size="10" font-family="Inter,sans-serif" font-weight="500">Cloud/Infra</text>
+          <text x="50" y="82" text-anchor="end" fill="#5c5a52" font-size="10" font-family="Inter,sans-serif" font-weight="500">Graph/DB</text>
+        </svg>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1.1rem">Competency depth</h3>
+        <div style="display:flex;flex-direction:column;gap:.8rem">
+          <div class="bhi"><div class="bhl"><span>Data Engineering</span><span>Expert</span></div><div class="bht"><div class="bhf" style="background:#5b4fcf" data-w="95"></div></div></div>
+          <div class="bhi"><div class="bhl"><span>Research (2 papers, 2 competitions)</span><span>Strong</span></div><div class="bht"><div class="bhf" style="background:#5b4fcf" data-w="88"></div></div></div>
+          <div class="bhi"><div class="bhl"><span>ML / AI</span><span>Advanced</span></div><div class="bht"><div class="bhf" style="background:#7c72e0" data-w="80"></div></div></div>
+          <div class="bhi"><div class="bhl"><span>Cloud & Infrastructure</span><span>Advanced</span></div><div class="bht"><div class="bhf" style="background:#0d9488" data-w="78"></div></div></div>
+          <div class="bhi"><div class="bhl"><span>Analytics & Visualization</span><span>Advanced</span></div><div class="bht"><div class="bhf" style="background:#0d9488" data-w="76"></div></div></div>
+          <div class="bhi"><div class="bhl"><span>Graph Databases (Neo4j)</span><span>Proficient</span></div><div class="bht"><div class="bhf" style="background:#7c72e0" data-w="68"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="domain-grid" style="margin-top:2rem">
+      <div class="dc"><div class="dn">Financial Services</div><div class="dd">Synchrony Financial — production PySpark migration, Protegrity masking, $40M cost savings</div><div class="dchips"><span class="dch" style="background:var(--al);color:var(--accent)">PySpark</span><span class="dch" style="background:var(--al);color:var(--accent)">Stonebranch</span><span class="dch" style="background:var(--al);color:var(--accent)">Neo4j</span></div></div>
+      <div class="dc"><div class="dn">Enterprise Tech</div><div class="dd">Accenture (4 years) — large-scale ETL, cross-client delivery, promoted early, internal speaker</div><div class="dchips"><span class="dch" style="background:var(--cl);color:var(--coral)">Ab Initio</span><span class="dch" style="background:var(--cl);color:var(--coral)">Autosys</span><span class="dch" style="background:var(--cl);color:var(--coral)">CI/CD</span></div></div>
+      <div class="dc"><div class="dn">Healthcare / Biomed</div><div class="dd">Osteosarcoma classification — published peer-reviewed deep learning paper (ICRTMLA 2023)</div><div class="dchips"><span class="dch" style="background:var(--grl);color:var(--green)">CNN</span><span class="dch" style="background:var(--grl);color:var(--green)">DenseNet</span><span class="dch" style="background:var(--grl);color:var(--green)">Published</span></div></div>
+      <div class="dc"><div class="dn">Environmental Science</div><div class="dd">Groundwater level prediction in Rajasthan — peer-reviewed ML ensemble (ScienceDirect); paper selected for International Best Researcher Award</div><div class="dchips"><span class="dch" style="background:var(--gl);color:var(--gold)">Random Forest</span><span class="dch" style="background:var(--gl);color:var(--gold)">KNN</span><span class="dch" style="background:var(--gl);color:var(--gold)">SVR</span><span class="dch" style="background:var(--gl);color:var(--gold)">Published</span></div></div>
+      <div class="dc"><div class="dn">Urban Analytics</div><div class="dd">NYC Taxi demand forecasting — 100M+ records, distributed Spark MLlib, 92% error reduction</div><div class="dchips"><span class="dch" style="background:var(--al);color:var(--accent)">Spark MLlib</span><span class="dch" style="background:var(--al);color:var(--accent)">Distributed</span></div></div>
+      <div class="dc"><div class="dn">Neuroscience / EEG</div><div class="dd">Sandia Labs challenge — EEG language proficiency classification, runner-up nationally</div><div class="dchips"><span class="dch" style="background:var(--tl);color:var(--teal)">Time Series</span><span class="dch" style="background:var(--tl);color:var(--teal)">EEG</span><span class="dch" style="background:var(--tl);color:var(--teal)">#2 National</span></div></div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ══════════════ PROJECTS ══════════════ -->
+<section id="projects" class="page-section">
+<div class="pw">
+  <div class="stag">Engineering & Research</div>
+  <h2>Selected Projects</h2>
+  <p class="sub">Production systems, distributed pipelines, and competition-grade ML work — all with real outcomes.</p>
+  <div class="pg">
+    <div class="pcard">
+      <div class="pcats"><span class="pcat">PySpark</span><span class="pcat">Production</span><span class="pcat">FinServ</span></div>
+      <h3>Ab Initio to PySpark Migration · Synchrony</h3>
+      <p>Migrated 2 production ETL pipelines. Built Protegrity masking and deduplication as reusable Spark framework components. Full delivery lifecycle: unit tests, Hive tables, SonarQube, Stonebranch.</p>
+      <div class="pmr">
+        <div class="pm"><div class="pmv">$40M</div><div class="pml">Cost savings</div></div>
+        <div class="pm"><div class="pmv">+12%</div><div class="pml">Efficiency</div></div>
+        <div class="pm"><div class="pmv">Prod</div><div class="pml">Shipped</div></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcats"><span class="pcat">Airflow</span><span class="pcat">AWS S3</span><span class="pcat">Federal</span></div>
+      <h3>Federal Grant Data Lakehouse</h3>
+      <p>End-to-end Medallion architecture (Bronze/Silver/Gold) on AWS S3 for a federal compliance programme. Airflow pipelines + PostgreSQL schema replacing manual Excel processes. Sole engineer on a 6-person team.</p>
+      <div class="pmr">
+        <div class="pm"><div class="pmv">3-tier</div><div class="pml">Medallion</div></div>
+        <div class="pm"><div class="pmv">10+</div><div class="pml">DB tables</div></div>
+        <div class="pm"><div class="pmv">Solo</div><div class="pml">Delivery</div></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcats"><span class="pcat">Snowflake Snowpark</span><span class="pcat">XGBoost</span><span class="pcat">AML</span></div>
+      <h3>AML Fraud Detection Pipeline</h3>
+      <p>XGBoost and LightGBM models in Snowflake Snowpark on highly imbalanced AML fraud data. KS statistic of 0.889 demonstrates strong discriminative power. Full MRM documentation.</p>
+      <div class="pmr">
+        <div class="pm"><div class="pmv">KS .889</div><div class="pml">Discriminative</div></div>
+        <div class="pm"><div class="pmv">AUC .681</div><div class="pml">Precision-recall</div></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcats"><span class="pcat">Spark MLlib</span><span class="pcat">Distributed</span></div>
+      <h3>NYC Taxi Demand Forecasting</h3>
+      <p>Distributed forecasting on 100M+ NYC taxi trips using Spark MLlib. Engineered geospatial and temporal features. Reduced prediction error by 92% vs. baseline; R² improved from 0.36 to 0.996.</p>
+      <div class="pmr">
+        <div class="pm"><div class="pmv">R² .996</div><div class="pml">Final model</div></div>
+        <div class="pm"><div class="pmv">−92%</div><div class="pml">Error vs baseline</div></div>
+        <div class="pm"><div class="pmv">100M+</div><div class="pml">Records</div></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcats"><span class="pcat">CNN</span><span class="pcat">Published</span><span class="pcat">Healthcare</span></div>
+      <h3>Osteosarcoma Tumor Classification</h3>
+      <p>Published at ICRTMLA 2023. CNN with 2.5M parameters and DenseNet ensemble applied to bone tumour medical imaging. Demonstrates deep learning breadth beyond data engineering in a peer-reviewed context.</p>
+      <div class="pmr">
+        <div class="pm"><div class="pmv">Published</div><div class="pml">ICRTMLA 2023</div></div>
+        <div class="pm"><div class="pmv">2.5M</div><div class="pml">Parameters</div></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcats"><span class="pcat">Random Forest</span><span class="pcat">Published</span><span class="pcat">Environmental</span></div>
+      <h3>Ground Water Level Prediction · Rajasthan</h3>
+      <p>Peer-reviewed study modeling groundwater level (GWL) fluctuation from strongly and moderately correlated external factors — hydrogeological formation, precipitation, and chemical composition across Rajasthan. <a href="https://www.sciencedirect.com/science/article/pii/S1877050923001485" target="_blank" rel="noopener">Read on ScienceDirect</a>. Selected by the International Congress for Research Excellence for the International Best Researcher Award.</p>
+      <div class="pmr">
+        <div class="pm"><div class="pmv">Published</div><div class="pml">ScienceDirect</div></div>
+        <div class="pm"><div class="pmv">Rajasthan</div><div class="pml">GWL study</div></div>
+        <div class="pm"><div class="pmv">Award</div><div class="pml">ICRE 2024</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════ BOOKSHELF ══════════════ -->
+<section id="bookshelf" class="page-section">
+<div class="pw">
+  <div class="stag">Reading</div>
+  <h2>My Bookshelf</h2>
+  <p class="sub">A few books on the shelf right now — fiction that stays with me between builds and deployments.</p>
+  <div class="book-grid">
+    <div class="book-card">
+      <div class="book-title">My Name Is Red</div>
+      <div class="book-author">Orhan Pamuk</div>
+      <p class="book-note">A mystery of art, faith, and perspective in 16th-century Istanbul — told through shifting voices and miniature painters at the edge of a new visual world.</p>
+    </div>
+    <div class="book-card">
+      <div class="book-title">Nights of Plague</div>
+      <div class="book-author">Orhan Pamuk</div>
+      <p class="book-note">A plague-era novel on an Ottoman island — part history, part fable, on quarantine, power, and how communities fracture and rebuild under pressure.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact" class="page-section">
+<div class="pw">
+  <div class="stag">Let's Connect</div>
+  <h2>Get in Touch</h2>
+  <div class="cl2">
+    <div>
+      <p style="color:var(--ink2);line-height:1.8;margin-bottom:.5rem">I'm actively looking for full-time <strong style="color:var(--ink)">Data Engineering</strong> and <strong style="color:var(--ink)">Data Science</strong> roles starting <strong style="color:var(--ink)">May 2026</strong>.</p>
+      <p style="color:var(--ink2);font-size:.9rem;line-height:1.8;margin-bottom:.5rem">If you're building data systems that matter — pipelines at scale, ML in production, or data infrastructure from scratch — I'd love to talk.</p>
+      <div class="clinks">
+        <a href="https://www.linkedin.com/in/shuklaaditi/" target="_blank" class="clink"><div class="cico">in</div>linkedin.com/in/shuklaaditi</a>
+        <a href="https://github.com/shukladiti" target="_blank" class="clink"><div class="cico">GH</div>github.com/shukladiti</a>
+        <a href="mailto:aditi.shukla1728@gmail.com" class="clink"><div class="cico">@</div>aditi.shukla1728@gmail.com</a>
+        <a href="tel:+17408039337" class="clink"><div class="cico">Tel</div>(740) 803-9337</a>
+      </div>
+    </div>
+    <div>
+      <div data-fs-success style="display:none;padding:1.2rem 1.4rem;background:var(--grl);border-radius:10px;color:var(--green);font-size:.9rem;font-weight:500;margin-bottom:1rem">
+        Message sent. I'll be in touch soon.
+      </div>
+      <div data-fs-error style="display:none;padding:1rem 1.2rem;background:var(--cl);border-radius:10px;color:var(--coral);font-size:.85rem;margin-bottom:1rem"></div>
+
+      <form id="contactForm">
+        <div class="fg">
+          <label for="fs-name">Name</label>
+          <input id="fs-name" type="text" name="name" placeholder="Your name" required data-fs-field>
+          <span data-fs-error="name" style="font-size:.76rem;color:var(--coral);margin-top:.25rem;display:block"></span>
+        </div>
+        <div class="fg">
+          <label for="fs-email">Email</label>
+          <input id="fs-email" type="email" name="email" placeholder="you@company.com" required data-fs-field>
+          <span data-fs-error="email" style="font-size:.76rem;color:var(--coral);margin-top:.25rem;display:block"></span>
+        </div>
+        <div class="fg">
+          <label for="fs-msg">Message</label>
+          <textarea id="fs-msg" name="message" placeholder="Tell me about the role or project…" required data-fs-field></textarea>
+          <span data-fs-error="message" style="font-size:.76rem;color:var(--coral);margin-top:.25rem;display:block"></span>
+        </div>
+        <button type="submit" class="btn btn-p" style="width:100%;justify-content:center" data-fs-submit-btn>Send Message</button>
+      </form>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <span>© 2026 Aditi Shukla · Champaign, IL</span>
+  <div style="display:flex;gap:1.5rem">
+    <a href="https://github.com/shukladiti" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/shuklaaditi/" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+</main>
+
+<script>
+const navLinks = document.querySelectorAll('.side-nav a');
+const sections = document.querySelectorAll('.page-section');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    const href = link.getAttribute('href');
+    if (!href || !href.startsWith('#')) return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navLinks.forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+    setTimeout(animateAll, 300);
+  });
+});
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.id;
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+    });
+  });
+}, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+sections.forEach(section => sectionObserver.observe(section));
+
+function animateAll() {
+  document.querySelectorAll('.bf[data-w], .bhf[data-w]').forEach(b => {
+    b.style.width = b.dataset.w + '%';
+  });
+}
+
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) animateAll();
+  });
+}, { threshold: 0.15 });
+sections.forEach(section => barObserver.observe(section));
+setTimeout(animateAll, 400);
+
+// ── PROOF ITEM TOGGLE ──
+function toggleProof(el) {
+  el.classList.toggle('open');
+}
+
+// ── BREADTH TOGGLE ──
+function toggleBreadth(btn) {
+  const body = document.getElementById('breadthBody');
+  const chevron = btn.querySelector('.bt-chevron');
+  const isOpen = body.classList.toggle('open');
+  chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
+  if (isOpen) setTimeout(animateAll, 50);
+}
+
+// ── CONTACT FORM (Formspree Ajax) ──
+window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+formspree('initForm', { formElement: '#contactForm', formId: 'mykvwabz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>
